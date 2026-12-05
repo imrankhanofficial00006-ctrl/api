@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080f">
+<title>ABDUL X TECH APIs</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#07080f;--bg2:#0d0f1c;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);--tx:#f3f4fb;--mu:#9a9dba;--ac:#8b7bff;--ac2:#3fc7ff;--ok:#2fd18b;--bad:#ff6b7a;--warn:#f5c542;--code:#0a0b14;--sh:0 10px 40px rgba(0,0,0,.35);--r:20px}
+[data-theme=light]{--bg:#f4f5fb;--bg2:#fff;--glass:rgba(255,255,255,.75);--glass2:rgba(20,20,60,.06);--line:rgba(20,20,60,.12);--tx:#13142a;--mu:#5e6180;--ac:#6a56f5;--ac2:#0891d1;--code:#f0f1f9;--sh:0 10px 40px rgba(60,60,120,.12)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:fl 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;background:var(--ac);top:-18vmax;left:-12vmax}
+.bg i:nth-child(2){width:38vmax;height:38vmax;background:var(--ac2);bottom:-16vmax;right:-10vmax;animation-delay:-6s}
+[data-theme=light] .bg i{opacity:.16}
+@keyframes fl{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px;cursor:pointer;font-size:16px}
+.logo b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:18px;box-shadow:0 6px 20px color-mix(in srgb,var(--ac) 50%,transparent)}
+.dnav{display:flex;gap:4px;margin-left:auto}
+.dnav a{padding:8px 14px;border-radius:12px;color:var(--mu);font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+.dnav a:hover{color:var(--tx);background:var(--glass)}.dnav a.a{color:var(--tx);background:var(--glass2)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--tx);cursor:pointer;font-size:16px;display:grid;place-items:center}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;text-align:center;color:var(--mu);font-size:11px;font-weight:600;padding:6px 0;cursor:pointer;border-radius:12px}
+.tabbar a i{display:block;font-style:normal;font-size:20px;margin-bottom:1px}.tabbar a.a{color:var(--ac)}
+@media(max-width:760px){.tabbar{display:flex}.dnav{display:none}header .ib{margin-left:auto}}
+section.view{padding:30px 0;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.04;letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(26px,4.5vw,34px);letter-spacing:-.8px;font-weight:800}
+h3{font-size:16px;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu{color:var(--mu)}.sub{color:var(--mu);margin-top:6px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pad{padding:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pu 2s infinite}
+.dot.off{background:var(--bad);animation:none}
+@keyframes pu{70%{box-shadow:0 0 0 8px transparent}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 40%,transparent);transition:transform .12s,opacity .12s;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.ghost{background:var(--glass);color:var(--tx);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}.btn.full{width:100%}
+.hero{padding:34px 0 10px}.hero p{max-width:560px;margin:18px 0 26px;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:34px}
+.stat{padding:16px 18px}.stat b{display:block;font-size:30px;letter-spacing:-1px;font-weight:800}.stat span{color:var(--mu);font-size:13px;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.cat{padding:16px;cursor:pointer;transition:.15s}.cat:hover{transform:translateY(-3px);border-color:var(--ac)}
+.cat .ic{font-size:24px;display:block;margin-bottom:8px}.cat b{text-transform:capitalize}.cat small{display:block;color:var(--mu)}
+.sec{margin-top:34px;display:flex;align-items:end;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:18px -18px 14px;padding:2px 18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--mu);font-weight:700;font-size:13px;cursor:pointer;text-transform:capitalize;transition:.15s}
+.chip.a{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.sbar{display:flex;gap:10px;align-items:center}
+.sbar .cnt{min-width:54px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--ac);font-weight:800}
+input,select{width:100%;background:var(--code);border:1px solid var(--line);color:var(--tx);border-radius:13px;padding:13px 14px;font-size:15px;font-family:inherit;outline:0;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--mu);margin:14px 0 6px}
+.irow{display:flex;gap:8px}
+.tool{margin-top:10px;overflow:hidden;transition:border-color .15s}
+.tool.open{border-color:var(--ac)}
+.th{display:flex;align-items:center;gap:13px;padding:14px 16px;cursor:pointer}
+.th:hover{background:var(--glass)}
+.ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--glass2);flex:none}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt small{font-family:ui-monospace,Menlo,monospace;color:var(--mu);font-size:12.5px}
+.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--glass2);color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
+.star{background:0;border:0;font-size:20px;color:var(--mu);cursor:pointer;padding:4px}.star.on{color:var(--warn)}
+.caret{color:var(--mu);transition:transform .2s}.tool.open .caret{transform:rotate(90deg)}
+.tp{padding:2px 18px 20px;border-top:1px solid var(--line);animation:in .25s ease}
+.tp .d{color:var(--mu);font-size:14px;margin:14px 0 2px}
+.reqline{margin-top:14px;display:flex;gap:8px;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px}
+.reqline code{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ac2);overflow-wrap:anywhere}
+.out{margin-top:18px}
+.out .ph{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mu);font-size:14px}
+.sk{height:14px;border-radius:8px;margin-top:10px;background:linear-gradient(90deg,var(--glass),var(--glass2),var(--glass));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.media{margin-top:4px}.media h4,.rh h4{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--mu);margin:0 0 8px}
+.media audio,.media video{width:100%;border-radius:12px;display:block}
+.media video{max-height:420px;background:#000}
+.media img.res{max-width:100%;border-radius:14px;display:block}
+.info{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.info img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}
+.info b{display:block;font-size:15px;line-height:1.3}.info span{color:var(--mu);font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.btn{text-decoration:none}
+.note{font-size:13px;color:var(--mu);margin-top:8px}
+.rh{margin-top:18px}
+.rhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.st{font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:8px}
+.st.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.st.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.rhead .m{font-size:12.5px;color:var(--mu);font-weight:600}
+.rhead .btn{margin-left:auto}
+pre.json{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+pre.json .k{color:#7aa2ff}pre.json .s{color:#7ee0a5}pre.json .n{color:#ffb86b}pre.json .b{color:#ff7ab2}
+[data-theme=light] pre.json .k{color:#2a5bd7}[data-theme=light] pre.json .s{color:#0f8a4f}[data-theme=light] pre.json .n{color:#b85c00}[data-theme=light] pre.json .b{color:#c0267a}
+.tabs{display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto;margin:14px 0 10px}
+.tabs span{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mu);cursor:pointer;white-space:nowrap}.tabs span.a{background:var(--glass2);color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-size:12px;letter-spacing:.5px}
+td code{font-family:ui-monospace,monospace;color:var(--ac2)}
+.drow{display:flex;gap:12px;align-items:center;padding:13px 16px;cursor:pointer;border-top:1px solid var(--line)}.drow:first-child{border-top:0}.drow:hover{background:var(--glass)}
+.meth{font-size:11px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);padding:4px 8px;border-radius:7px}
+.bar{height:8px;border-radius:99px;background:var(--glass2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .6s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}#toast.show{opacity:1;transform:translate(-50%,0)}
+.back{display:inline-flex;gap:6px;color:var(--mu);font-weight:700;cursor:pointer;margin-bottom:12px;font-size:14px}.back:hover{color:var(--tx)}
+@media(max-width:520px){.info img{width:88px}.th{padding:12px}.badge.hm{display:none}}
+
+.lockbox{max-width:460px;margin:48px auto;padding:26px 22px}
+.lockbox h2{font-size:24px;margin-bottom:8px}
+.lockerr{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo" onclick="nav('home')"><b>⚡</b><span>ABDUL X TECH</span></div>
+  <nav class="dnav" id="dnav">
+    <a data-v="home" onclick="nav('home')">Home</a>
+    <a data-v="tools" onclick="nav('tools')">Tools</a>
+    <a data-v="docs" onclick="nav('docs')">API Docs</a>
+    <a data-v="connect" onclick="nav('connect')">Connect</a>
+    <a data-v="dash" onclick="nav('dash')">Dashboard</a>
+    <a data-v="owner" onclick="nav('owner')">Owner</a>
+  </nav>
+  <a class="ib" href="/admin/yt-cookies" title="YouTube Cookies Manager" style="text-decoration:none">🍪</a>
+  <button class="ib hide" id="lockBtn" onclick="lockApi()" title="Lock / Change API Key">🔒</button>
+  <button class="ib" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☾</button>
+</div></header>
+
+<section class="wrap hide" id="v_lock">
+  <div class="card lockbox">
+    <span class="pill"><span class="dot" id="ldot"></span><span id="ltxt">Checking server...</span></span>
+    <h2 style="margin-top:16px">🔒 Private Tool Tester</h2>
+    <p class="mu" style="font-size:14px;margin-bottom:14px">Ye <strong>ABDUL X TECH API</strong> private hai. Tools test karne ke liye apna <code>API_KEYS</code> key darj karein (browser mein save rahega).</p>
+    <label for="lockKey">API KEY</label>
+    <input id="lockKey" type="password" autocomplete="off" placeholder="abdul_api_..." onkeydown="if(event.key==='Enter')unlockApi()">
+    <button class="btn full" style="margin-top:14px" id="unlockBtn" onclick="unlockApi()">Unlock Tool Tester ›</button>
+    <div id="lockErr" class="lockerr hide"></div>
+    <div class="acts" style="margin-top:16px;justify-content:space-between">
+      <a class="btn ghost sm" href="/admin/yt-cookies">🍪 YouTube Cookies Admin</a>
+      <a class="btn ghost sm" href="/health" target="_blank">Health JSON</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap hide" id="appMain">
+<section class="view" id="v_home">
+  <div class="hero">
+    <span class="pill"><span class="dot" id="sdot"></span><span id="stxt">Checking status...</span></span>
+    <h1 style="margin-top:20px">Build faster with <span class="grad">ABDUL X TECH</span> APIs.</h1>
+    <p class="mu"><span id="tot">94</span> ready-to-use endpoints for downloading, searching, AI, image cards, Islamic tools and utilities. Open a tool, test it live, see the real JSON response.</p>
+    <div class="cta"><button class="btn" onclick="nav('tools')">Open Tools ›</button><button class="btn ghost" onclick="nav('docs')">Read API Docs</button></div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><b class="grad" id="h_n">0</b><span>Endpoints</span></div>
+    <div class="card stat"><b id="h_c">0</b><span>Categories</span></div>
+    <div class="card stat"><b id="h_r">0</b><span>Requests served</span></div>
+    <div class="card stat"><b id="h_p">-</b><span>API latency</span></div>
+  </div>
+  <div class="sec"><h2 style="font-size:22px">Browse by category</h2></div>
+  <div class="cats" id="h_cats"></div>
+</section>
+
+<section class="view hide" id="v_tools">
+  <h2>Tools</h2><p class="sub">Tap a tool, enter your input and test the real function. The response shows below as JSON.</p>
+  <div class="chips" id="tchips"></div>
+  <div class="sbar"><input id="tq" placeholder="Search tools...  ( press / )" oninput="tfilter()"><div class="cnt" id="tcnt">0</div></div>
+  <div id="tlist"></div>
+</section>
+
+<section class="view hide" id="v_docs">
+  <div id="docs_list">
+    <h2>API Docs</h2><p class="sub">Every endpoint, its parameters and ready-to-copy code.</p>
+    <div class="sbar" style="margin-top:18px"><input id="dq" placeholder="Search endpoints..." oninput="docsDraw()"><div class="cnt" id="dcnt">0</div></div>
+    <div class="card" style="margin-top:14px;overflow:hidden" id="dlist"></div>
+  </div>
+  <div id="docs_one" class="hide"></div>
+</section>
+
+<section class="view hide" id="v_connect">
+  <h2>Connect a bot</h2><p class="sub">Link any WhatsApp MD bot to this API in under a minute.</p>
+  <div class="card pad" style="margin-top:16px"><h3>Your API</h3>
+    <label>BASE URL</label><div class="reqline" style="margin-top:0"><code id="c_url"></code><button class="btn ghost sm" onclick="cp($('c_url').textContent)">Copy</button></div>
+    <label>API KEY (only if you set API_KEYS on the server)</label><input id="c_key" placeholder="your apikey" oninput="ls.set('axt_key',this.value.trim());connectDraw()">
+    <div class="acts"><button class="btn sm" onclick="testConn()">Test connection</button></div>
+    <div id="c_res" class="note"></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>1. Abdul MD (this bot)</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 4px">Add these 2 variables in the bot's Railway service (or .env), then restart. Dead provider commands are redirected to this API and all new tools appear as commands.</p>
+    <pre class="json" id="c_env"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('c_env').textContent)">Copy variables</button></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>2. Any other MD bot</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 4px">Use the base URL wherever the bot asks for an API. Any parameter name works (q, text, prompt, url, link, query...). The key can be sent as <code>apikey</code>, <code>api_key</code>, <code>key</code>, <code>x-api-key</code> header or Bearer token.</p>
+    <pre class="json" id="c_gen"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('c_gen').textContent)">Copy example</button></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>Provider-style routes that work here</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 8px">Bots that call routes like <code>/faa/tohijab</code> or <code>/ai/gpt4o</code> work against this API too. Examples:</p>
+    <div id="c_alias" class="mu" style="font-size:13px;overflow-wrap:anywhere"></div>
+  </div>
+</section>
+
+<section class="view hide" id="v_dash">
+  <h2>Dashboard</h2><p class="sub">Live usage since the last server restart.</p>
+  <div class="stats" id="d_stats"></div>
+  <div class="card pad" style="margin-top:14px"><h3>Most used endpoints</h3><div id="d_top" class="mu" style="margin-top:10px">No requests yet.</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Endpoints by category</h3><div id="d_cat" style="margin-top:6px"></div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Tool status</h3><div id="d_ready" class="mu" style="margin-top:8px">Loading…</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Provider health</h3><div class="acts" style="margin:8px 0"><button class="btn sm" onclick="dashHealth(true)">Check now</button></div><div id="d_health" class="mu">Not checked yet.</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Recent requests</h3><div id="d_req" class="mu" style="margin-top:8px">No requests yet.</div></div>
+</section>
+
+<section class="view hide" id="v_owner">
+  <h2>Owner</h2>
+  <div class="card pad" style="margin-top:16px"><b class="grad" style="font-size:26px">ABDUL X TECH</b><p class="mu" style="margin-top:8px">Every JSON response carries <code>creator: "ABDUL X TECH"</code>. Edit contact links in <code>public/index.html</code>.</p></div>
+  <div class="card pad" style="margin-top:14px"><h3>API key</h3><p class="mu" style="margin:6px 0 4px;font-size:14px">Required for all <code>/api/*</code> endpoints. Sent via <code>x-api-key</code> header and saved in this browser only.</p><input id="key" type="password" placeholder="your apikey" oninput="ls.set('axt_key',this.value.trim())"><div class="acts"><button class="btn sm" onclick="boot()">Reload with Key</button><button class="btn ghost sm" onclick="lockApi()">🔒 Lock & Clear Key</button><a class="btn ghost sm" href="/admin/yt-cookies">🍪 YouTube Cookies</a></div></div>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a data-v="home" onclick="nav('home')"><i>⌂</i>Home</a>
+  <a data-v="tools" onclick="nav('tools')"><i>⚒</i>Tools</a>
+  <a data-v="docs" onclick="nav('docs')"><i>▤</i>Docs</a>
+  <a data-v="connect" onclick="nav('connect')"><i>⛓</i>Connect</a>
+  <a data-v="dash" onclick="nav('dash')"><i>✺</i>Dash</a>
+  <a data-v="owner" onclick="nav('owner')"><i>☺</i>Owner</a>
+</nav>
+<div id="toast"></div>
+
+<script>
+let tools = [], tcat = 'all', favs, view = 'home', dashTimer;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+favs = ls.get('axt_fav', []);
+const YT = { ytdl: 1, ytmp3: 1, ytmp4: 1 };
+const ICON = { downloader: '⬇️', searching: '🔎', ai: '✨', image: '🖼️', islamic: '🕌', news: '📰', fun: '🎉', tools: '🧰' };
+const ico = c => ICON[c] || '⚡';
+const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 1500); };
+const cp = t => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied'), () => toast('Copy not supported')); };
+const hl = t => t.replace(/("(\\u[\da-fA-F]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(\.\d+)?([eE][+-]?\d+)?)/g, m => {
+  let c = 'n'; if (m[0] === '"') c = /:$/.test(m) ? 'k' : 's'; else if (/^(true|false|null)$/.test(m)) c = 'b';
+  return `<span class="${c}">${esc(m)}</span>`; });
+const key = () => ls.get('axt_key', '');
+const apiHeaders = (extra = {}) => { const h = { ...extra }; const k = key(); if (k) h['x-api-key'] = k; return h; };
+const apiFetch = (url, opts = {}) => fetch(url, { ...opts, headers: apiHeaders(opts.headers || {}), cache: 'no-store' });
+
+/* ---------- theme ---------- */
+function setTheme(t) { document.documentElement.dataset.theme = t; $('themeBtn').textContent = t === 'dark' ? '☾' : '☀'; ls.set('axt_theme', t); }
+function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+setTheme(ls.get('axt_theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'tools', 'docs', 'connect', 'dash', 'owner'];
+const _e = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function dashExtra() {
+  try {
+    const d = await (await apiFetch('/api/status-detail')).json(), bad = d.tools.filter(t => !t.ready), fr = d.tools.filter(t => t.fragile);
+    $('d_ready').innerHTML = `<b>${d.ready}</b> of ${d.total} tools ready. <b>${d.needKey}</b> need a key or provider.` +
+      (d.missing.length ? '<div style="margin-top:8px">Missing on Railway: ' + d.missing.map(m => `<code>${_e(m)}</code>`).join(' ') + '</div>' : '') +
+      (bad.length ? '<div style="margin-top:8px">Not ready: ' + bad.map(t => _e(t.name)).join(', ') + '</div>' : '') +
+      (fr.length ? '<div style="margin-top:8px">Fragile (YouTube changes often): ' + fr.map(t => _e(t.name)).join(', ') + '</div>' : '');
+  } catch { $('d_ready').textContent = 'Could not load.'; }
+  dashReq();
+}
+async function dashReq() {
+  try {
+    const r = (await (await apiFetch('/api/requests')).json()).requests || [];
+    $('d_req').innerHTML = r.length ? r.slice(0, 20).map(x => `<div>${x.status < 400 ? '🟢' : '🔴'} ${_e(x.tool)} · ${x.status} · ${x.ms} ms · ${new Date(x.t).toLocaleTimeString()}</div>`).join('') : 'No requests yet.';
+  } catch {}
+}
+async function dashHealth(force) {
+  $('d_health').textContent = 'Checking…';
+  try {
+    const h = await (await apiFetch('/api/health-check' + (force ? '?force=1' : ''))).json();
+    $('d_health').innerHTML = `<b>${h.up}/${h.total}</b> reachable · ${new Date(h.checkedAt).toLocaleTimeString()}<div style="margin-top:6px">` + h.hosts.map(x => `<div>${x.ok ? '🟢' : '🔴'} ${_e(x.name)} · ${x.ok ? x.ms + ' ms' : _e(x.error || 'HTTP ' + x.code)}</div>`).join('') + '</div>';
+  } catch { $('d_health').textContent = 'Check failed.'; }
+}
+function nav(v, sub) { location.hash = '#/' + v + (sub ? '/' + sub : ''); }
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('/'), v = VIEWS.includes(h[0]) ? h[0] : 'home';
+  view = v;
+  VIEWS.forEach(x => $('v_' + x).classList.toggle('hide', x !== v));
+  document.querySelectorAll('[data-v]').forEach(a => a.classList.toggle('a', a.dataset.v === v));
+  clearInterval(dashTimer);
+  if (v === 'dash') { dash(); dashExtra(); dashTimer = setInterval(() => { dash(); dashReq(); }, 8000); }
+  if (v === 'owner') $('key').value = key();
+  if (v === 'connect') connectDraw();
+  if (v === 'docs') { h[1] && tools.length ? docOne(h[1]) : docsBack(); }
+  if (v === 'tools' && h[1] && tools.length) openTool(h[1], true);
+  if (!(v === 'tools' && h[1])) scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (view !== 'tools') nav('tools'); setTimeout(() => $('tq').focus(), 50); } });
+
+/* ---------- home ---------- */
+function homeDraw() {
+  const by = {}; tools.forEach(t => by[t.cat] = (by[t.cat] || 0) + 1);
+  $('tot').textContent = tools.length; $('h_n').textContent = tools.length; $('h_c').textContent = Object.keys(by).length;
+  $('h_cats').innerHTML = Object.entries(by).map(([c, n]) => `<div class="card cat" onclick="tcat='${c}';tchips();tfilter();nav('tools')"><span class="ic">${ico(c)}</span><b>${esc(c)}</b><small>${n} endpoint${n > 1 ? 's' : ''}</small></div>`).join('');
+}
+async function health() {
+  const t0 = performance.now();
+  try { const r = await apiFetch('/api/stats'); const s = await r.json();
+    $('sdot').classList.remove('off'); $('stxt').textContent = 'All systems operational';
+    $('h_p').textContent = Math.round(performance.now() - t0) + ' ms'; $('h_r').textContent = s.total_requests ?? 0;
+  } catch { $('sdot').classList.add('off'); $('stxt').textContent = 'API unreachable'; }
+}
+
+/* ---------- tools tab ---------- */
+function tchips() {
+  const cats = ['all', 'fav', ...new Set(tools.map(t => t.cat))];
+  $('tchips').innerHTML = cats.map(c => `<div class="chip ${c === tcat ? 'a' : ''}" onclick="tcat='${c}';tchips();tfilter()">${c === 'fav' ? '★ Favorites' : esc(c)}</div>`).join('');
+}
+function tbuild() {
+  $('tlist').innerHTML = tools.map(t => `<div class="card tool" id="tc_${t.name}" data-cat="${esc(t.cat)}" data-s="${esc((t.title + ' ' + t.name + ' ' + t.cat).toLowerCase())}">
+    <div class="th" onclick="ttoggle('${t.name}')"><div class="ti">${ico(t.cat)}</div><div class="tt"><b>${esc(t.title)}</b><small>${t.path}</small></div><span class="badge hm">${esc(t.cat)}</span><button class="star ${favs.includes(t.name) ? 'on' : ''}" id="fv_${t.name}" onclick="event.stopPropagation();fav('${t.name}')">${favs.includes(t.name) ? '★' : '☆'}</button><span class="caret">›</span></div>
+    <div class="tp hide" id="tp_${t.name}"></div></div>`).join('');
+  tfilter();
+}
+function fav(n) { favs = favs.includes(n) ? favs.filter(x => x !== n) : [...favs, n]; ls.set('axt_fav', favs);
+  const b = $('fv_' + n); b.classList.toggle('on', favs.includes(n)); b.textContent = favs.includes(n) ? '★' : '☆'; if (tcat === 'fav') tfilter(); }
+function tfilter() {
+  const s = $('tq').value.toLowerCase().trim(); let n = 0;
+  document.querySelectorAll('.tool').forEach(c => {
+    const nm = c.id.slice(3), show = (tcat === 'all' || (tcat === 'fav' ? favs.includes(nm) : c.dataset.cat === tcat)) && c.dataset.s.includes(s);
+    c.classList.toggle('hide', !show); if (show) n++; });
+  $('tcnt').textContent = n;
+}
+function label(n) { return n === 'ytmp3' ? 'Get Audio' : n === 'ytmp4' ? 'Get Video' : n === 'ytdl' ? 'Get Media' : 'Send request'; }
+function fields(t) {
+  return t.params.filter(p => !(YT[t.name] && p === 'stream')).map(p => {
+    const id = `t_${t.name}_${p}`;
+    if (t.name === 'ytdl' && p === 'type') return `<label>TYPE</label><select id="${id}" onchange="tline('${t.name}')"><option value="">all (video + audio)</option><option value="mp3">mp3 (audio only)</option><option value="mp4">mp4 (video only)</option></select>`;
+    if (p === 'url') return `<label>URL</label><div class="irow"><input id="${id}" type="url" inputmode="url" autocomplete="off" placeholder="${t.name.startsWith('yt') ? 'Paste YouTube link here' : 'Paste link here'}" oninput="tline('${t.name}')" onkeydown="if(event.key==='Enter')trun('${t.name}')"><button class="btn ghost sm" type="button" onclick="tpaste('${id}','${t.name}')">Paste</button></div>`;
+    return `<label>${esc(p.toUpperCase())}</label><input id="${id}" autocomplete="off" placeholder="${esc(p)}" oninput="tline('${t.name}')" onkeydown="if(event.key==='Enter')trun('${t.name}')">`;
+  }).join('') || '<p class="mu" style="margin:14px 0 4px;font-size:14px">No parameters needed.</p>';
+}
+async function tpaste(id, n) { try { $(id).value = (await navigator.clipboard.readText()).trim(); tline(n); } catch { toast('Paste not allowed, long-press to paste'); } }
+function ttoggle(n) {
+  const p = $('tp_' + n), card = $('tc_' + n), t = tools.find(x => x.name === n);
+  if (!p.innerHTML) {
+    p.innerHTML = `<p class="d">${esc(t.desc)}</p>${fields(t)}
+      <div class="reqline"><code id="rl_${n}"></code><button class="btn ghost sm" onclick="cp(location.origin+tmk('${n}',null,true))">Copy</button></div>
+      <button class="btn full" style="margin-top:14px" id="rb_${n}" onclick="trun('${n}')">${label(n)}</button>
+      <div class="out" id="to_${n}"><div class="ph">The response will appear here after you send the request.</div></div>`;
+    tline(n);
+  }
+  const open = p.classList.contains('hide');
+  p.classList.toggle('hide', !open); card.classList.toggle('open', open);
+  if (open) { const f = p.querySelector('input,select'); setTimeout(() => { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); }
+}
+function openTool(n, fromRoute) {
+  if (!tools.find(x => x.name === n)) return;
+  tcat = 'all'; $('tq').value = ''; tchips(); tfilter();
+  const p = $('tp_' + n); if (!p || p.classList.contains('hide')) ttoggle(n);
+}
+function tmk(n, extra, mask, includeKey = false) {
+  const t = tools.find(x => x.name === n), qs = new URLSearchParams();
+  t.params.forEach(p => { if (YT[n] && p === 'stream') return; const el = $(`t_${n}_${p}`); const v = el ? el.value.trim() : ''; if (v) qs.set(p, v); });
+  Object.entries(extra || {}).forEach(([k, v]) => qs.set(k, v));
+  const k = key();
+  if (includeKey && k) qs.set('apikey', mask ? 'YOUR_API_KEY' : k);
+  return t.path + (qs.toString() ? '?' + qs : '');
+}
+function tline(n) { const e = $('rl_' + n); if (e) e.textContent = location.origin + tmk(n, null, true); }
+const fmtT = s => { s = +s; if (!s) return ''; const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
+
+function respBlock(n, r, ms, ct, txt, isJson, size) {
+  const ok = r.status >= 200 && r.status < 400;
+  return `<div class="rh"><h4>RESPONSE</h4><div class="rhead"><span class="st ${ok ? 'ok' : 'bad'}">${r.status || 'ERR'} ${esc(r.statusText || '')}</span><span class="m">${ms} ms</span>${ct ? `<span class="m">· ${esc(ct.split(';')[0])}</span>` : ''}${size ? `<span class="m">· ${size}</span>` : ''}<button class="btn ghost sm" onclick="cp(window._tlast['${n}']||'')">Copy</button></div>${isJson ? `<pre class="json">${hl(txt)}</pre>` : `<pre class="json">${esc(txt)}</pre>`}</div>`;
+}
+window._tlast = {};
+
+async function trun(n) {
+  const t = tools.find(x => x.name === n), out = $('to_' + n), btn = $('rb_' + n), url = tmk(n);
+  if (t.params.includes('url')) { const el = $(`t_${n}_url`); if (el && !el.value.trim()) { toast('Enter a link first'); el.focus(); return; } }
+  btn.disabled = true; const bl = btn.textContent; btn.textContent = 'Working...';
+  out.innerHTML = '<div class="sk" style="width:60%"></div><div class="sk"></div><div class="sk" style="width:80%"></div>';
+  const t0 = performance.now(), took = () => Math.round(performance.now() - t0);
+  try {
+    const r = await apiFetch(url, { redirect: 'manual' }), ct = r.headers.get('content-type') || '';
+    if (r.type === 'opaqueredirect') {
+      const kurl = tmk(n, null, false, true);
+      window._tlast[n] = location.origin + tmk(n, null, true, true);
+      out.innerHTML = `<div class="media"><h4>PREVIEW</h4><img class="res" src="${esc(kurl)}" onerror="this.remove()"><div class="acts"><a class="btn ghost sm" href="${esc(kurl)}" target="_blank">Open result</a></div></div>` +
+        respBlock(n, { status: 302, statusText: 'Redirect' }, took(), '', 'This endpoint redirects to the result file. Preview shown above.', false);
+    } else if (ct.includes('json')) {
+      const j = await r.json(), txt = JSON.stringify(j, null, 2); window._tlast[n] = txt;
+      let media = '';
+      if (YT[n] && r.ok && j.status !== false) media = ytMedia(n, j);
+      else if (r.ok && j.status !== false) media = genericMedia(j.result);
+      out.innerHTML = media + respBlock(n, r, took(), ct, txt, true, (txt.length / 1024).toFixed(1) + ' KB');
+      if (YT[n] && r.ok && j.status !== false) wireStream(n);
+    } else if (ct.startsWith('image/')) {
+      const b = URL.createObjectURL(await r.blob()); window._tlast[n] = location.origin + url;
+      out.innerHTML = `<div class="media"><h4>PREVIEW</h4><img class="res" src="${b}"><div class="acts"><a class="btn ghost sm" href="${b}" download="${n}.${(ct.split('/')[1] || 'png').split('+')[0]}">⬇ Download image</a></div></div>` +
+        respBlock(n, r, took(), ct, `Binary image (${ct}). Shown above.`, false);
+    } else {
+      const blob = await r.blob(), b = URL.createObjectURL(blob);
+      const fn = ((r.headers.get('content-disposition') || '').match(/filename="?([^";]+)/) || [])[1] || n;
+      window._tlast[n] = location.origin + url;
+      const pv = ct.startsWith('audio/') ? `<audio controls src="${b}"></audio>` : ct.startsWith('video/') ? `<video controls playsinline src="${b}"></video>` : '';
+      out.innerHTML = `<div class="media"><h4>FILE</h4>${pv}<div class="acts"><a class="btn ghost sm" href="${b}" download="${esc(fn)}">⬇ Download ${esc(fn)}</a></div></div>` +
+        respBlock(n, r, took(), ct, `Binary file: ${fn}\nType: ${ct || 'unknown'}\nSize: ${(blob.size / 1024).toFixed(1)} KB`, false);
+    }
+  } catch (e) {
+    window._tlast[n] = String(e.message || e);
+    out.innerHTML = respBlock(n, { status: 0, statusText: 'Request failed' }, took(), '', String(e.message || e), false);
+  }
+  btn.disabled = false; btn.textContent = bl;
+}
+function ytMedia(n, j) {
+  const d = j.result || {}, ty = (($('t_ytdl_type') || {}).value || '');
+  const audio = n === 'ytmp3' || (n === 'ytdl' && ty === 'mp3'), su = tmk(n, { stream: 1 }, false, true);
+  const info = d.title ? `<div class="info">${d.thumbnail ? `<img src="${esc(d.thumbnail)}" onerror="this.remove()">` : ''}<div><b>${esc(d.title)}</b><span>${esc(d.author || '')}${d.seconds ? ' · ' + fmtT(d.seconds) : ''}</span></div></div>` : '';
+  const player = audio ? `<audio id="mp_${n}" controls preload="auto" src="${esc(su)}"></audio>` : `<video id="mp_${n}" controls preload="auto" playsinline src="${esc(su)}"></video>`;
+  return `<div class="media">${info}<h4>${audio ? 'AUDIO' : 'VIDEO'}</h4>${player}<div class="note" id="mn_${n}">Loading ${audio ? 'audio' : 'video'} from the server...</div><div class="acts"><a class="btn sm" href="${esc(su)}" download>⬇ Download ${audio ? 'audio' : 'video'}</a></div></div>`;
+}
+function wireStream(n) {
+  const m = $('mp_' + n), note = $('mn_' + n); if (!m) return;
+  m.addEventListener('loadedmetadata', () => { note.textContent = 'Ready. Press play, or download with the button below.'; });
+  m.addEventListener('playing', () => { note.textContent = 'Playing...'; });
+  m.addEventListener('error', async () => {
+    note.textContent = 'The media could not be loaded.';
+    try { const c = new AbortController(), r = await apiFetch(m.getAttribute('src'), { signal: c.signal }); const ct = r.headers.get('content-type') || '';
+      if (ct.includes('json')) { const j = await r.json(), txt = JSON.stringify(j, null, 2); note.textContent = 'Server error: ' + (j.error || r.status);
+        $('to_' + n).insertAdjacentHTML('beforeend', `<div class="rh"><h4>STREAM RESPONSE</h4><div class="rhead"><span class="st bad">${r.status}</span></div><pre class="json">${hl(txt)}</pre></div>`); }
+      c.abort(); } catch {}
+  });
+  const p = m.play(); if (p && p.catch) p.catch(() => {});
+}
+function genericMedia(res) {
+  if (!res || typeof res !== 'object' || Array.isArray(res)) return '';
+  const isU = v => typeof v === 'string' && /^https?:\/\//.test(v), bits = [];
+  for (const [k, v] of Object.entries(res)) {
+    if (!isU(v)) continue;
+    if (/thumb|image|img|cover|photo|poster|avatar/i.test(k) || /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(v)) bits.push(`<img class="res" src="${esc(v)}" onerror="this.remove()" style="margin-bottom:10px">`);
+    else if (/audio|mp3/i.test(k) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(v)) bits.push(`<audio controls preload="none" src="${esc(v)}"></audio><div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" download>⬇ ${esc(k)}</a></div>`);
+    else if (/video|mp4/i.test(k) || /\.(mp4|webm|mov)(\?|$)/i.test(v)) bits.push(`<video controls preload="none" playsinline src="${esc(v)}"></video><div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" download>⬇ ${esc(k)}</a></div>`);
+    else if (/url|link|download/i.test(k)) bits.push(`<div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" rel="noopener">⬇ ${esc(k)}</a></div>`);
+  }
+  return bits.length ? `<div class="media"><h4>PREVIEW</h4>${bits.slice(0, 6).join('')}</div>` : '';
+}
+
+/* ---------- docs ---------- */
+function docsDraw() {
+  const s = $('dq').value.toLowerCase(), rows = tools.filter(t => (t.title + t.path + t.cat).toLowerCase().includes(s));
+  $('dcnt').textContent = rows.length;
+  $('dlist').innerHTML = rows.map(t => `<div class="drow" onclick="nav('docs','${t.name}')"><span class="meth">GET</span><div class="tt"><b>${esc(t.title)}</b><small>${t.path}</small></div><span class="badge hm">${esc(t.cat)}</span><span class="caret">›</span></div>`).join('') || '<p class="mu pad">No endpoints match.</p>';
+}
+function docsBack() { $('docs_one').classList.add('hide'); $('docs_list').classList.remove('hide'); }
+let codeTab = 'curl', docCur = null;
+function snippet(t, kind) {
+  const base = location.origin + t.path, ex = t.params.length ? '?' + t.params.map(p => `${p}=VALUE`).join('&') : '', u = base + ex;
+  if (kind === 'curl') return `curl -H "x-api-key: YOUR_API_KEY" "${u}"`;
+  if (kind === 'js') return `fetch("${u}", {\n  headers: { "x-api-key": "YOUR_API_KEY" }\n})\n  .then(r => r.json())\n  .then(console.log);`;
+  if (kind === 'node') return `const axios = require("axios");\n\nconst { data } = await axios.get("${base}", {\n  headers: { "x-api-key": "YOUR_API_KEY" },\n  params: { ${t.params.map(p => `${p}: "VALUE"`).join(', ')} }\n});\nconsole.log(data);`;
+  return `import requests\n\nr = requests.get("${base}", headers={"x-api-key": "YOUR_API_KEY"}, params={${t.params.map(p => `"${p}": "VALUE"`).join(', ')}})\nprint(r.json())`;
+}
+function docOne(n) {
+  const t = tools.find(x => x.name === n); if (!t) return docsBack(); docCur = t;
+  $('docs_list').classList.add('hide'); const o = $('docs_one'); o.classList.remove('hide');
+  o.innerHTML = `<span class="back" onclick="nav('docs')">‹ Back to docs</span><h2>${esc(t.title)}</h2><p class="sub">${esc(t.desc)}</p>
+    <div class="card pad" style="margin-top:16px"><div class="irow" style="align-items:center"><span class="meth">GET</span><code style="color:var(--ac2);font-family:ui-monospace,monospace;overflow-wrap:anywhere">${location.origin}${t.path}</code></div></div>
+    <div class="card" style="margin-top:14px;overflow:hidden">${t.params.length ? `<table><tr><th>PARAMETER</th><th>TYPE</th></tr>${t.params.map(p => `<tr><td><code>${esc(p)}</code></td><td class="mu">string</td></tr>`).join('')}</table>` : '<p class="mu pad">No parameters.</p>'}</div>
+    <div class="card pad" style="margin-top:14px"><h3>Code</h3><div class="tabs" id="ctabs">${[['curl', 'cURL'], ['js', 'JavaScript'], ['node', 'Node.js'], ['py', 'Python']].map(([k, l]) => `<span data-k="${k}" class="${k === codeTab ? 'a' : ''}" onclick="codeTab='${k}';docCode()">${l}</span>`).join('')}</div><pre class="json" id="code"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('code').textContent)">Copy code</button></div></div>
+    <button class="btn full" style="margin-top:16px" onclick="nav('tools','${t.name}')">Test this tool ›</button>`;
+  docCode(); scrollTo(0, 0);
+}
+function docCode() { document.querySelectorAll('#ctabs span').forEach(s => s.classList.toggle('a', s.dataset.k === codeTab)); $('code').textContent = snippet(docCur, codeTab); }
+
+/* ---------- connect ---------- */
+function connectDraw() {
+  const u = location.origin, k = key() || 'YOUR_API_KEY';
+  $('c_url').textContent = u; $('c_key').value = key();
+  $('c_env').textContent = `ABDUL_API_URL=${u}\nABDUL_API_KEY=${key() ? k : ''}`;
+  $('c_gen').textContent = `// base url\nconst API = "${u}";\n\n// any tool, any param name\nfetch(API + "/api/lyrics?q=blinding lights&apikey=${k}").then(r => r.json())\n\n// provider-style route\nfetch(API + "/faa/tohijab?url=IMAGE_URL&apikey=${k}")  // returns an image\n\n// plain text answer (easy for bot replies)\nfetch(API + "/api/animeinfo?q=naruto&format=text&apikey=${k}")`;
+  apiFetch('/api/compat').then(r => r.json()).then(d => {
+    const names = Object.keys(d.aliases || {}).filter(a => a !== d.aliases[a]).slice(0, 36);
+    $('c_alias').innerHTML = names.map(a => `<code>${esc(a)}</code>`).join(' · ') + ` <span class="mu">+ ${Math.max(0, Object.keys(d.aliases).length - names.length)} more</span>`;
+  }).catch(() => {});
+}
+async function testConn() {
+  const o = $('c_res'); o.textContent = 'Testing...';
+  const t0 = performance.now();
+  try {
+    const d = await apiFetch('/api/compat').then(r => r.json());
+    o.innerHTML = `<span class="st ok">Connected</span> ${d.total} tools · ${Object.keys(d.aliases).length} routes · ${Math.round(performance.now() - t0)} ms · ${d.key_required ? 'API key required' : 'no API key set (rate limited per IP)'}`;
+  } catch (e) { o.innerHTML = `<span class="st bad">Failed</span> ${esc(e.message)}`; }
+}
+
+/* ---------- dashboard ---------- */
+async function dash() {
+  let s = {}; try { s = await apiFetch('/api/stats').then(r => r.json()); } catch {}
+  const up = s.uptime_seconds || 0, top = Object.entries(s.per_tool || {}).sort((a, b) => b[1] - a[1]).slice(0, 8), max = top[0] ? top[0][1] : 1;
+  $('d_stats').innerHTML = `<div class="card stat"><b class="grad">${tools.length}</b><span>Endpoints</span></div><div class="card stat"><b>${s.total_requests ?? 0}</b><span>Requests</span></div><div class="card stat"><b>${up >= 3600 ? Math.floor(up / 3600) + 'h ' + Math.floor(up % 3600 / 60) + 'm' : Math.floor(up / 60) + 'm ' + (up % 60) + 's'}</b><span>Uptime</span></div>`;
+  $('d_top').innerHTML = top.length ? top.map(([k, v]) => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${esc(k)}</b><span class="mu">${v}</span></div><div class="bar"><i style="width:${Math.max(4, v / max * 100)}%"></i></div></div>`).join('') : 'No requests yet.';
+  const by = {}; tools.forEach(t => by[t.cat] = (by[t.cat] || 0) + 1);
+  $('d_cat').innerHTML = Object.entries(by).map(([c, n]) => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="text-transform:capitalize">${ico(c)} ${esc(c)}</b><span class="mu">${n}</span></div><div class="bar"><i style="width:${n / tools.length * 100}%"></i></div></div>`).join('');
+}
+
+/* ---------- lock & boot ---------- */
+function showLocked(msg) {
+  $('appMain').classList.add('hide');
+  $('tabbar').classList.add('hide');
+  $('dnav').classList.add('hide');
+  $('lockBtn').classList.add('hide');
+  $('v_lock').classList.remove('hide');
+  const errEl = $('lockErr');
+  if (msg) { errEl.textContent = msg; errEl.classList.remove('hide'); }
+  else { errEl.textContent = ''; errEl.classList.add('hide'); }
+  fetch('/health', { cache: 'no-store' }).then(r => r.json()).then(h => {
+    if (h && h.status) { $('ldot').classList.remove('off'); $('ltxt').textContent = 'Service Online · Private API'; }
+    else { $('ldot').classList.add('off'); $('ltxt').textContent = 'Service Offline'; }
+  }).catch(() => { $('ldot').classList.add('off'); $('ltxt').textContent = 'Service Unreachable'; });
+}
+function showApp() {
+  $('v_lock').classList.add('hide');
+  $('appMain').classList.remove('hide');
+  $('tabbar').classList.remove('hide');
+  $('dnav').classList.remove('hide');
+  $('lockBtn').classList.remove('hide');
+}
+function lockApi() {
+  ls.set('axt_key', '');
+  tools = [];
+  if ($('lockKey')) $('lockKey').value = '';
+  showLocked('Locked. Dobara unlock karne ke liye API key darj karein.');
+}
+async function unlockApi() {
+  const k = ($('lockKey').value || '').trim();
+  if (!k) return showLocked('Pehle apna API key darj karein.');
+  ls.set('axt_key', k);
+  $('unlockBtn').disabled = true;
+  await boot();
+  $('unlockBtn').disabled = false;
+}
+async function boot() {
+  if (!key()) return showLocked('');
+  try {
+    const r = await apiFetch('/api/list');
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.status === false || !Array.isArray(d.tools)) {
+      if (r.status === 401) ls.set('axt_key', '');
+      return showLocked(d.error || ('Access denied (HTTP ' + r.status + ')'));
+    }
+    tools = d.tools;
+    showApp();
+    health();
+    homeDraw(); tchips(); tbuild(); docsDraw(); route();
+  } catch (e) {
+    showLocked('Server se connection nahi ho saka: ' + (e.message || e));
+  }
+}
+boot();
+</script>
+</body>
+</html>
