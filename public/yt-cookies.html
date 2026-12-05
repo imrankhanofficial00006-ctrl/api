@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ABDUL X TECH API — YouTube Cookies Admin</title>
+  <style>
+    :root { --bg:#070b14; --card:rgba(15,23,42,.78); --inner:rgba(2,6,23,.68); --border:rgba(148,163,184,.18); --text:#f1f5f9; --muted:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:18px;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text);
+      background:radial-gradient(circle at 20% 15%,#0f1f3a 0%,#070b14 55%,#030712 100%);
+    }
+    .card {
+      width:100%; max-width:520px; padding:24px 20px; border-radius:20px;
+      background:var(--card); border:1px solid var(--border);
+      backdrop-filter:blur(16px); box-shadow:0 20px 50px rgba(0,0,0,.48);
+    }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .badge {
+      display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+      font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+      background:rgba(56,189,248,.12); color:var(--accent); border:1px solid rgba(56,189,248,.25);
+    }
+    h1 { font-size:20px; margin-bottom:6px; letter-spacing:-.02em; }
+    p.sub { font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:18px; }
+    .box { background:var(--inner); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px; }
+    label { display:block; font-size:12px; font-weight:600; color:#cbd5e1; margin-bottom:6px; }
+    input[type="password"], input[type="file"], textarea {
+      width:100%; background:#0b1220; color:var(--text); border:1px solid var(--border);
+      border-radius:10px; padding:10px 12px; font-size:14px; outline:none; font-family:inherit;
+    }
+    textarea { min-height:130px; resize:vertical; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+    input:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .row > input { flex:1; min-width:180px; }
+    button {
+      border:0; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700;
+      cursor:pointer; color:#04101a; background:var(--accent); transition:opacity .15s;
+    }
+    button:hover { opacity:.9; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    button.ghost { background:rgba(148,163,184,.14); color:var(--text); border:1px solid var(--border); }
+    button.danger { background:rgba(239,68,68,.18); color:#fecaca; border:1px solid rgba(239,68,68,.38); }
+    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+    .tab {
+      text-align:center; padding:8px; border-radius:10px; font-size:12px; font-weight:700;
+      background:rgba(148,163,184,.08); color:var(--muted); border:1px solid var(--border); cursor:pointer;
+    }
+    .tab.active { background:rgba(56,189,248,.16); color:var(--accent); border-color:rgba(56,189,248,.4); }
+    .status-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .pill { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--muted); box-shadow:0 0 10px currentColor; }
+    .dot.ok { background:var(--ok); color:var(--ok); }
+    .dot.warn { background:var(--warn); color:var(--warn); }
+    .dot.bad { background:var(--bad); color:var(--bad); }
+    .meta { font-size:12px; color:var(--muted); margin-top:8px; }
+    .msg { font-size:13px; margin-top:10px; padding:10px 12px; border-radius:10px; display:none; }
+    .msg.ok { display:block; background:rgba(34,197,94,.12); color:#bbf7d0; border:1px solid rgba(34,197,94,.3); }
+    .msg.err { display:block; background:rgba(239,68,68,.12); color:#fecaca; border:1px solid rgba(239,68,68,.3); }
+    .hide { display:none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <span class="badge">Admin Only</span>
+      <button id="logoutBtn" class="ghost hide" type="button">Lock</button>
+    </div>
+    <h1>YouTube Cookies Manager</h1>
+    <p class="sub">Sirf <strong>ADMIN_KEY</strong> se unlock hoga. Cookies <code>DATA_DIR</code> volume par save hoti hain aur kabhi wapas show ya log nahi hotin.</p>
+
+    <section id="authBox" class="box">
+      <label for="adminKey">Admin Key</label>
+      <div class="row">
+        <input id="adminKey" type="password" autocomplete="off" placeholder="ADMIN_KEY darj karein">
+        <button id="unlockBtn" type="button">Unlock</button>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </section>
+
+    <section id="panel" class="hide">
+      <div class="box">
+        <div class="status-row">
+          <div class="pill"><span id="stDot" class="dot"></span><span id="stText">Checking...</span></div>
+          <div class="row">
+            <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+            <button id="deleteBtn" class="danger" type="button">Delete Cookies</button>
+          </div>
+        </div>
+        <div id="stExpiry" class="meta">Expiry: --</div>
+      </div>
+
+      <div class="box">
+        <div class="tabs">
+          <button class="tab active" data-mode="file" type="button">File Upload</button>
+          <button class="tab" data-mode="text" type="button">Paste Text</button>
+          <button class="tab" data-mode="base64" type="button">Base64</button>
+        </div>
+
+        <div id="mode-file">
+          <label for="cookieFile">Netscape cookies.txt file select karein (max 512 KB)</label>
+          <input id="cookieFile" type="file" accept=".txt,text/plain">
+        </div>
+
+        <div id="mode-text" class="hide">
+          <label for="cookieText">Netscape cookies.txt text paste karein</label>
+          <textarea id="cookieText" spellcheck="false" placeholder="# Netscape HTTP Cookie File&#10;.youtube.com&#9;TRUE&#9;/&#9;TRUE&#9;1799999999&#9;..."></textarea>
+        </div>
+
+        <div id="mode-base64" class="hide">
+          <label for="cookieB64">Base64-encoded cookies.txt paste karein</label>
+          <textarea id="cookieB64" spellcheck="false" placeholder="IyBOZXRzY2FwZSBIVFRQIENvb2tpZSBGaWxl..."></textarea>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <button id="uploadBtn" type="button" style="width:100%;">Save Cookies</button>
+        </div>
+        <div id="actionMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      let adminKey = '';
+      let mode = 'file';
+      const $ = id => document.getElementById(id);
+
+      function showMsg(el, text, isErr) {
+        el.textContent = text;
+        el.className = 'msg ' + (isErr ? 'err' : 'ok');
+      }
+      function clearMsg(el) {
+        el.textContent = '';
+        el.className = 'msg';
+      }
+
+      async function apiPost(path, payload, isMultipart = false) {
+        const headers = { 'x-admin-key': adminKey };
+        let body;
+        if (isMultipart) {
+          body = payload;
+        } else {
+          headers['Content-Type'] = 'application/json';
+          body = JSON.stringify(payload || {});
+        }
+        const r = await fetch(path, { method: 'POST', headers, body, cache: 'no-store' });
+        const data = await r.json().catch(() => ({ status: false, error: 'Invalid server response' }));
+        return { ok: r.ok && data.status, status: r.status, data };
+      }
+
+      function renderStatus(d) {
+        const dot = $('stDot');
+        const txt = $('stText');
+        const exp = $('stExpiry');
+        $('deleteBtn').disabled = !d.loaded;
+        if (!d.loaded) {
+          dot.className = 'dot bad';
+          txt.textContent = 'Cookies Not Loaded';
+          exp.textContent = 'Expiry: --';
+          return;
+        }
+        if (d.expired) {
+          dot.className = 'dot warn';
+          txt.textContent = 'Cookies Loaded (Expired)';
+        } else {
+          dot.className = 'dot ok';
+          txt.textContent = 'Cookies Loaded';
+        }
+        if (d.expires_at) {
+          const dt = new Date(d.expires_at);
+          exp.textContent = 'Expiry: ' + (Number.isNaN(dt.getTime()) ? d.expires_at : dt.toLocaleString() + ' (' + d.expires_at + ')');
+        } else {
+          exp.textContent = 'Expiry: Session cookies (no fixed expiry date)';
+        }
+      }
+
+      async function refreshStatus() {
+        const r = await apiPost('/admin/api/yt-cookies/status');
+        if (!r.ok) {
+          if (r.status === 401) lock();
+          showMsg($('actionMsg'), r.data.error || 'Status check failed', true);
+          return false;
+        }
+        renderStatus(r.data);
+        return true;
+      }
+
+      function lock() {
+        adminKey = '';
+        $('adminKey').value = '';
+        $('cookieText').value = '';
+        $('cookieB64').value = '';
+        $('cookieFile').value = '';
+        $('panel').classList.add('hide');
+        $('logoutBtn').classList.add('hide');
+        $('authBox').classList.remove('hide');
+        clearMsg($('actionMsg'));
+      }
+
+      $('unlockBtn').addEventListener('click', async () => {
+        clearMsg($('authMsg'));
+        const k = $('adminKey').value.trim();
+        if (!k) return showMsg($('authMsg'), 'ADMIN_KEY khali hai.', true);
+        adminKey = k;
+        $('unlockBtn').disabled = true;
+        const r = await apiPost('/admin/api/yt-cookies/status');
+        $('unlockBtn').disabled = false;
+        if (!r.ok) {
+          adminKey = '';
+          return showMsg($('authMsg'), r.data.error || 'Access denied.', true);
+        }
+        $('adminKey').value = '';
+        $('authBox').classList.add('hide');
+        $('panel').classList.remove('hide');
+        $('logoutBtn').classList.remove('hide');
+        renderStatus(r.data);
+      });
+
+      $('adminKey').addEventListener('keydown', e => {
+        if (e.key === 'Enter') $('unlockBtn').click();
+      });
+
+      $('logoutBtn').addEventListener('click', lock);
+      $('refreshBtn').addEventListener('click', async () => {
+        clearMsg($('actionMsg'));
+        if (await refreshStatus()) showMsg($('actionMsg'), 'Status refresh ho gaya.', false);
+      });
+
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+          ['file', 'text', 'base64'].forEach(m => $('mode-' + m).classList.toggle('hide', m !== mode));
+          clearMsg($('actionMsg'));
+        });
+      });
+
+      $('uploadBtn').addEventListener('click', async () => {
+        clearMsg($('actionMsg'));
+        $('uploadBtn').disabled = true;
+        try {
+          let r;
+          if (mode === 'file') {
+            const file = $('cookieFile').files[0];
+            if (!file) { showMsg($('actionMsg'), 'Pehle cookies.txt file select karein.', true); return; }
+            if (file.size > 512 * 1024) { showMsg($('actionMsg'), 'File 512 KB se bari hai.', true); return; }
+            const fd = new FormData();
+            fd.append('file', file);
+            fd.append('format', 'text');
+            r = await apiPost('/admin/api/yt-cookies/upload', fd, true);
+          } else if (mode === 'text') {
+            const text = $('cookieText').value.trim();
+            if (!text) { showMsg($('actionMsg'), 'Cookies text paste karein.', true); return; }
+            r = await apiPost('/admin/api/yt-cookies/upload', { format: 'text', cookies: text });
+          } else {
+            const b64 = $('cookieB64').value.trim();
+            if (!b64) { showMsg($('actionMsg'), 'Base64 string paste karein.', true); return; }
+            r = await apiPost('/admin/api/yt-cookies/upload', { format: 'base64', cookies: b64 });
+          }
+          if (!r.ok) {
+            if (r.status === 401) lock();
+            return showMsg($('actionMsg'), r.data.error || 'Upload fail ho gaya.', true);
+          }
+          $('cookieFile').value = '';
+          $('cookieText').value = '';
+          $('cookieB64').value = '';
+          renderStatus(r.data);
+          showMsg($('actionMsg'), 'YouTube cookies save aur load ho gayi hain.', false);
+        } finally {
+          $('uploadBtn').disabled = false;
+        }
+      });
+
+      $('deleteBtn').addEventListener('click', async () => {
+        if (!confirm('Saved YouTube cookies delete karein?')) return;
+        clearMsg($('actionMsg'));
+        $('deleteBtn').disabled = true;
+        const r = await apiPost('/admin/api/yt-cookies/delete');
+        if (!r.ok) {
+          $('deleteBtn').disabled = false;
+          if (r.status === 401) lock();
+          return showMsg($('actionMsg'), r.data.error || 'Delete fail ho gaya.', true);
+        }
+        renderStatus(r.data);
+        showMsg($('actionMsg'), 'Cookies delete ho gayi hain.', false);
+      });
+    })();
+  </script>
+</body>
+</html>
